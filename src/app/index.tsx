@@ -12,19 +12,26 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
+import { useRouter } from 'expo-router';
+import { useLanguage } from '../context/LanguageContext';
 
 // ==========================================
 // Écran de Connexion (Login Screen)
 // ==========================================
 export default function LoginScreen() {
+  const router = useRouter();
+  const { t, language } = useLanguage();
   // États locaux pour gérer les champs de saisie
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
 
   // Fonction appelée lors du clic sur le bouton de connexion
   const handleLogin = () => {
-    // TODO: Implémenter la logique de connexion avec la base de données (Firebase/API) plus tard
+    // TODO: Plus tard, valider avec Firebase.
     console.log("Tentative de connexion avec:", email);
+    
+    // Navigation vers le tableau de bord avec données simulées
+    router.push('/dashboard');
   };
 
   return (
@@ -37,10 +44,10 @@ export default function LoginScreen() {
           style={styles.innerContainer}
         >
           {/* Section d'en-tête (Titres) */}
-          <View style={styles.header}>
-            <Text style={styles.title}>Bienvenue ! 👋</Text>
-            <Text style={styles.subtitle}>
-              Connectez-vous à votre espace gestionnaire.
+          <View style={[styles.header, { alignItems: language === 'ar' ? 'flex-end' : 'flex-start' }]}>
+            <Text style={styles.title}>{t('welcome')}</Text>
+            <Text style={[styles.subtitle, { textAlign: language === 'ar' ? 'right' : 'left' }]}>
+              {t('login_subtitle')}
             </Text>
           </View>
 
@@ -48,10 +55,10 @@ export default function LoginScreen() {
           <View style={styles.form}>
             {/* Champ Email */}
             <View style={styles.inputContainer}>
-              <Text style={styles.label}>Adresse Email</Text>
+              <Text style={[styles.label, { textAlign: language === 'ar' ? 'right' : 'left' }]}>{t('email_label')}</Text>
               <TextInput
-                style={styles.input}
-                placeholder="Entrez votre email"
+                style={[styles.input, { textAlign: language === 'ar' ? 'right' : 'left' }]}
+                placeholder={t('email_placeholder')}
                 placeholderTextColor="#A0AEC0"
                 keyboardType="email-address"
                 autoCapitalize="none"
@@ -62,10 +69,10 @@ export default function LoginScreen() {
 
             {/* Champ Mot de passe */}
             <View style={styles.inputContainer}>
-              <Text style={styles.label}>Mot de passe</Text>
+              <Text style={[styles.label, { textAlign: language === 'ar' ? 'right' : 'left' }]}>{t('password_label')}</Text>
               <TextInput
-                style={styles.input}
-                placeholder="Entrez votre mot de passe"
+                style={[styles.input, { textAlign: language === 'ar' ? 'right' : 'left' }]}
+                placeholder={t('password_placeholder')}
                 placeholderTextColor="#A0AEC0"
                 secureTextEntry
                 value={password}
@@ -74,8 +81,8 @@ export default function LoginScreen() {
             </View>
 
             {/* Lien mot de passe oublié */}
-            <TouchableOpacity style={styles.forgotPassword}>
-              <Text style={styles.forgotPasswordText}>Mot de passe oublié ?</Text>
+            <TouchableOpacity style={[styles.forgotPassword, { alignSelf: language === 'ar' ? 'flex-start' : 'flex-end' }]}>
+              <Text style={styles.forgotPasswordText}>{t('forgot_password')}</Text>
             </TouchableOpacity>
 
             {/* Bouton de connexion */}
@@ -84,7 +91,7 @@ export default function LoginScreen() {
               activeOpacity={0.8}
               onPress={handleLogin}
             >
-              <Text style={styles.loginButtonText}>Se connecter</Text>
+              <Text style={styles.loginButtonText}>{t('login_button')}</Text>
             </TouchableOpacity>
           </View>
         </KeyboardAvoidingView>
