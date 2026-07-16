@@ -11,8 +11,8 @@ type LanguageContextType = {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  // Par défaut, on commence en français
-  const [language, setLanguageState] = useState<Language>('fr');
+  // Par défaut, on commence en arabe
+  const [language, setLanguageState] = useState<Language>('ar');
 
   const setLanguage = async (lang: Language) => {
     setLanguageState(lang);

@@ -28,11 +28,15 @@ export const translations = {
     back: '← Retour',
     absence_header: "Saisie d'Absence",
     group_selector: 'Sélecteur de groupe',
-    student_list: 'Liste des stagiaires',
+    student_list: 'Liste des clients',
     present: 'Présent',
     absent: 'Absent',
     save: 'Enregistrer',
     save_success: 'Les présences ont été enregistrées avec succès ! (Simulation)',
+    working_hours_title: 'Sélecteur de la période',
+    morning_shift: 'Matin (08:00 - 13:00)',
+    evening_shift: 'Après-midi (14:00 - 19:00)',
+    today_is: 'Aujourd\'hui : ',
 
     // Settings
     settings_header: 'Paramètres',
@@ -65,11 +69,15 @@ export const translations = {
     back: '← رجوع',
     absence_header: 'تسجيل الغياب',
     group_selector: 'اختيار المجموعة',
-    student_list: 'قائمة المتدربين',
+    student_list: 'قائمة العملاء',
     present: 'حاضر',
     absent: 'غائب',
     save: 'حفظ',
     save_success: 'تم حفظ سجل الحضور والغياب بنجاح! (محاكاة)',
+    working_hours_title: 'اختيار الفترة الزمنية',
+    morning_shift: 'الصباح (08:00 - 13:00)',
+    evening_shift: 'المساء (14:00 - 19:00)',
+    today_is: 'اليوم: ',
 
     // Settings
     settings_header: 'الإعدادات',
